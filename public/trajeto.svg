@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 122" preserveAspectRatio="none" fill="none">
+<defs>
+<pattern id="ruas" width="52" height="43" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)">
+<rect width="52" height="43" fill="#e6edef"/>
+<path d="M0 0H52V43H0V0M22 0V43M22 25H52" stroke="white" stroke-width="2.6"/>
+</pattern>
+<pattern id="leste" width="36" height="49" patternUnits="userSpaceOnUse" patternTransform="rotate(23)">
+<rect width="36" height="49" fill="#e8eef0"/>
+<path d="M0 0H36V49H0V0M0 17H36" stroke="white" stroke-width="3"/>
+</pattern>
+</defs>
+<path fill="url(#ruas)" d="M0 0H360V122H0Z"/>
+<path fill="url(#leste)" d="M170 0H360V122H101Z"/>
+<path fill="#d2ead9" d="M0 17 38 0H90L54 19 70 49 30 66ZM323 63 360 78V122H309L297 115ZM132 94 157 106 148 122H116Z"/>
+<path stroke="#b2d8f1" stroke-width="13" d="M230-10Q203 37 221 59T184 132"/>
+<g stroke="white" stroke-width="6">
+<path d="M0 87 98 42 330 142M-8 59 152-14M89 132 170-14M259 135 321-8M2 0 66 135M180 0 361 77"/>
+</g>
+<path d="M59 88 117 61 170 83Q176 86 181 82L234 49Q240 45 245 48L274 60 294 30" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+<path d="M59 88 117 61 170 83Q176 86 181 82L234 49Q240 45 245 48L274 60 294 30" stroke="#116bd8" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="59" cy="88" r="8" fill="#175fd0" stroke="white" stroke-width="3"/>
+<circle cx="294" cy="30" r="8" fill="#0b4350" stroke="white" stroke-width="3"/>
+<g transform="translate(188 77) rotate(-30)">
+<circle r="16" fill="#156dd9" stroke="white" stroke-width="3"/>
+<path fill="white" d="M-6-8 10 0-6 8-3 0Z"/>
+</g></svg>

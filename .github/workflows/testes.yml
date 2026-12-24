@@ -1,0 +1,42 @@
+name: Testes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integracao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: rota-painel
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: Z41B4/rota-api
+          path: rota-api
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, curl, dom, xml, xmlwriter
+          coverage: none
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Instalar Playwright
+        run: python -m pip install playwright
+      - name: Testar Laravel e o fluxo completo no Chrome
+        working-directory: rota-painel
+        run: |
+          python iniciar.py > "$RUNNER_TEMP/rota.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..120}; do
+            if curl -fs http://127.0.0.1:9030/ >/dev/null; then break; fi
+            if ! kill -0 "$server" 2>/dev/null; then cat "$RUNNER_TEMP/rota.log"; exit 1; fi
+            sleep 1
+          done
+          curl -fs http://127.0.0.1:9030/ >/dev/null || { cat "$RUNNER_TEMP/rota.log"; exit 1; }
+          composer test
+          CHROME_BIN="$(command -v google-chrome)" python tests/fluxo.py
